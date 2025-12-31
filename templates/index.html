@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مرۆڤانەکەری دەقی AI - بێبەها و بێسنوور</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@100..900&display=swap');
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+              font-family: "Noto Kufi Arabic", sans-serif;
+                font-optical-sizing: auto;
+                font-weight: 500;
+                font-style: normal;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #e0e0e0;
+            direction: rtl;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 2.8em;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #00ff88 0%, #00cc66 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(0, 255, 136, 0.3);
+        }
+
+        .header p {
+            font-size: 1.2em;
+            color: #00ff88;
+            opacity: 0.8;
+        }
+
+        .badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #00ff88 0%, #00cc66 100%);
+            color: #0a0a0a;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin: 10px 5px;
+            box-shadow: 0 0 15px rgba(0, 255, 136, 0.4);
+        }
+
+        .main-container {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 20px;
+        }
+
+        .main-card {
+            background: #1a1a1a;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(0, 255, 136, 0.1);
+            border: 1px solid #00ff8833;
+        }
+
+        .changes-panel {
+            background: #1a1a1a;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 8px 32px rgba(0, 255, 136, 0.1);
+            border: 1px solid #00ff8833;
+            max-height: calc(100vh - 180px);
+            overflow-y: auto;
+        }
+
+        .changes-panel h3 {
+            color: #00ff88;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .change-item {
+            background: #0a0a0a;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border-right: 3px solid #00ff88;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .change-type {
+            font-size: 0.75em;
+            color: #00ff88;
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .change-detail {
+            font-size: 0.9em;
+        }
+
+        .change-original {
+            color: #ff6b6b;
+            text-decoration: line-through;
+        }
+
+        .change-arrow {
+            color: #00ff88;
+            margin: 0 8px;
+        }
+
+        .change-new {
+            color: #00ff88;
+            font-weight: 600;
+        }
+
+        .input-section, .output-section {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #00ff88;
+            font-size: 1.1em;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #00ff8844;
+            border-radius: 8px;
+            font-size: 16px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            resize: vertical;
+            transition: all 0.3s;
+            background: #0a0a0a;
+            color: #e0e0e0;
+            direction: rtl;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #00ff88;
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.2);
+        }
+
+        .controls {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .intensity-group {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .intensity-group label {
+            margin: 0;
+            font-size: 1em;
+        }
+
+        select {
+            padding: 12px 18px;
+            border: 2px solid #00ff8844;
+            border-radius: 8px;
+            font-size: 16px;
+            background: #0a0a0a;
+            color: #00ff88;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        select:focus {
+            outline: none;
+            border-color: #00ff88;
+            box-shadow: 0 0 15px rgba(0, 255, 136, 0.2);
+        }
+
+        button {
+            background: linear-gradient(135deg, #00ff88 0%, #00cc66 100%);
+            color: #0a0a0a;
+            border: none;
+            padding: 12px 30px;
+            font-size: 16px;
+            font-weight: 700;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0, 255, 136, 0.3);
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 255, 136, 0.5);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        button.secondary {
+            background: transparent;
+            border: 2px solid #00ff88;
+            color: #00ff88;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 30px;
+            margin: 20px 0;
+        }
+
+        .loading.active {
+            display: block;
+        }
+
+        .spinner-container {
+            position: relative;
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+        }
+
+        .spinner {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 4px solid transparent;
+            border-top-color: #00ff88;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        .spinner-inner {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            top: 10px;
+            left: 10px;
+            border: 4px solid transparent;
+            border-bottom-color: #00cc66;
+            border-radius: 50%;
+            animation: spin-reverse 0.7s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes spin-reverse {
+            0% { transform: rotate(360deg); }
+            100% { transform: rotate(0deg); }
+        }
+
+        .loading-text {
+            color: #00ff88;
+            font-size: 1.1em;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .progress-container {
+            width: 100%;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .progress-bar-bg {
+            width: 100%;
+            height: 30px;
+            background: #0a0a0a;
+            border: 2px solid #00ff8844;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #00ff88 0%, #00cc66 100%);
+            width: 0%;
+            transition: width 0.3s ease;
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.6);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            animation: shimmer 1.5s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { right: -100%; }
+            100% { right: 100%; }
+        }
+
+        .progress-percentage {
+            color: #00ff88;
+            font-size: 2em;
+            font-weight: 700;
+            margin-top: 15px;
+            text-shadow: 0 0 15px rgba(0, 255, 136, 0.8);
+        }
+
+        .progress-status {
+            color: #888;
+            font-size: 0.9em;
+            margin-top: 10px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+            padding: 20px;
+            background: #0a0a0a;
+            border-radius: 8px;
+            border: 1px solid #00ff8833;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: #00ff88;
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+        }
+
+        .stat-label {
+            font-size: 0.85em;
+            color: #888;
+            margin-top: 5px;
+        }
+
+        .error {
+            background: linear-gradient(135deg, #ff4444 0%, #cc0000 100%);
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            display: none;
+            animation: shake 0.5s;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(10px); }
+            75% { transform: translateX(-10px); }
+        }
+
+        .error.active {
+            display: block;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #666;
+        }
+
+        .empty-state-icon {
+            font-size: 3em;
+            margin-bottom: 10px;
+            opacity: 0.3;
+        }
+
+        .footer {
+            text-align: center;
+            color: #00ff88;
+            margin-top: 30px;
+            opacity: 0.6;
+            font-size: 0.9em;
+        }
+
+        .glow {
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 5px rgba(0, 255, 136, 0.5);
+            }
+            to {
+                text-shadow: 0 0 20px rgba(0, 255, 136, 0.8);
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .main-container {
+                grid-template-columns: 1fr;
+            }
+
+            .changes-panel {
+                max-height: 400px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2em;
+            }
+
+            .controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            button {
+                width: 100%;
+            }
+        }
+
+        /* Scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #00ff8844;
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00ff88;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 class="glow">lavin humanize ai</h1>
+        </div>
+
+        <div class="main-container">
+            <div class="changes-panel">
+                <h3>⚙️ گۆڕانکارییەکان</h3>
+                <div id="changesList">
+                    <div class="empty-state">
+                        <div class="empty-state-icon">📝</div>
+                        <p>گۆڕانکارییەکان لێرە دەردەکەون</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="main-card">
+                <div class="input-section">
+                    <label for="inputText">دەقی دروستکراوی AI</label>
+                    <textarea id="inputText" rows="6" placeholder="دەقەکەت لێرە دابنێ..."></textarea>
+                </div>
+
+                <div class="controls">
+                    <div class="intensity-group">
+                        <label for="intensity">زیرەکی:</label>
+                        <select id="intensity">
+                            <option value="low">کەم</option>
+                            <option value="medium" selected>مامناوەند</option>
+                            <option value="high">زۆر</option>
+                        </select>
+                    </div>
+
+                    <button id="humanizeBtn" onclick="humanizeText()">⚡ چاکردنی دەق</button>
+                    <button class="secondary" onclick="clearAll()">پاککردنەوە</button>
+                </div>
+
+                <div class="loading" id="loading">
+                    <div class="spinner-container">
+                        <div class="spinner"></div>
+                        <div class="spinner-inner"></div>
+                    </div>
+                    <p class="loading-text"> ئامدە دەکرێ...</p>
+                    <div class="progress-container">
+                        <div class="progress-bar-bg">
+                            <div class="progress-bar-fill" id="progressBar"></div>
+                        </div>
+                        <div class="progress-percentage" id="progressPercentage">٪٠</div>
+                        <div class="progress-status" id="progressStatus">دەستپێکردن...</div>
+                    </div>
+                </div>
+
+                <div class="error" id="error"></div>
+
+                <div class="output-section">
+                    <label for="outputText">دەقی مرۆڤانەکراو</label>
+                    <textarea id="outputText" rows="6" placeholder="دەقی مرۆڤانەکراو لێرە دەردەکەوێت..." readonly></textarea>
+                </div>
+
+                <div class="stats" id="stats" style="display: none;">
+                    <div class="stat-item">
+                        <div class="stat-value" id="originalWords">-</div>
+                        <div class="stat-label">وشەی ڕاست</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="humanizedWords">-</div>
+                        <div class="stat-label">وشەی چاکراو</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="changesMade">-</div>
+                        <div class="stat-label">گۆڕانکارییەکان</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="originalChars">-</div>
+                        <div class="stat-label">پیتەکان</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        let progressInterval;
+        let currentProgress = 0;
+
+        const progressStages = [
+            { progress: 15, status: 'شیکردنەوەی دەق...', duration: 300 },
+            { progress: 30, status: 'بارکردنی مۆدێلی AI...', duration: 400 },
+            { progress: 50, status: 'پرۆسەکردنی وشەکان...', duration: 500 },
+            { progress: 70, status: 'جێبەجێکردنی مرۆڤانەکردن...', duration: 400 },
+            { progress: 85, status: 'باشکردنی دەرەنجام...', duration: 300 },
+            { progress: 95, status: 'تەواوکردن...', duration: 200 }
+        ];
+
+        // Convert numbers to Kurdish (Arabic-Indic digits)
+        function toKurdishNumber(num) {
+            const kurdishDigits = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+            return String(num).replace(/\d/g, (digit) => kurdishDigits[digit]);
+        }
+
+        function startProgress() {
+            currentProgress = 0;
+            const progressBar = document.getElementById('progressBar');
+            const progressPercentage = document.getElementById('progressPercentage');
+            const progressStatus = document.getElementById('progressStatus');
+
+            updateProgress(0, 'دەستپێکردن...');
+
+            let stageIndex = 0;
+
+            progressInterval = setInterval(() => {
+                if (stageIndex < progressStages.length) {
+                    const stage = progressStages[stageIndex];
+                    currentProgress = stage.progress;
+                    updateProgress(currentProgress, stage.status);
+                    stageIndex++;
+                } else {
+                    // Stay at 95% until actual completion
+                    currentProgress = Math.min(currentProgress + 1, 98);
+                    updateProgress(currentProgress, 'نزیکە تەواو دەبێت...');
+                }
+            }, 400);
+        }
+
+        function updateProgress(progress, status) {
+            const progressBar = document.getElementById('progressBar');
+            const progressPercentage = document.getElementById('progressPercentage');
+            const progressStatus = document.getElementById('progressStatus');
+
+            progressBar.style.width = progress + '%';
+            progressPercentage.textContent = '٪' + toKurdishNumber(progress);
+            progressStatus.textContent = status;
+        }
+
+        function completeProgress() {
+            if (progressInterval) {
+                clearInterval(progressInterval);
+            }
+            updateProgress(100, 'تەواوبوو!');
+        }
+
+        function resetProgress() {
+            if (progressInterval) {
+                clearInterval(progressInterval);
+            }
+            currentProgress = 0;
+            updateProgress(0, 'دەستپێکردن...');
+        }
+
+        async function humanizeText() {
+            const inputText = document.getElementById('inputText').value;
+            const intensity = document.getElementById('intensity').value;
+            const outputText = document.getElementById('outputText');
+            const loading = document.getElementById('loading');
+            const error = document.getElementById('error');
+            const stats = document.getElementById('stats');
+            const btn = document.getElementById('humanizeBtn');
+            const changesList = document.getElementById('changesList');
+
+            // Reset
+            error.classList.remove('active');
+            outputText.value = '';
+            stats.style.display = 'none';
+            changesList.innerHTML = '<div class="empty-state"><div class="empty-state-icon">⏳</div><p>پرۆسەکردن...</p></div>';
+
+            // Validate
+            if (!inputText.trim()) {
+                showError('تکایە دەقێک بنووسە بۆ مرۆڤانەکردن');
+                changesList.innerHTML = '<div class="empty-state"><div class="empty-state-icon">📝</div><p>گۆڕانکارییەکان لێرە دەردەکەون</p></div>';
+                return;
+            }
+
+            // Show loading and start progress
+            loading.classList.add('active');
+            btn.disabled = true;
+            startProgress();
+
+            try {
+                const response = await fetch('/api/humanize', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        text: inputText,
+                        intensity: intensity
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    // Complete progress bar
+                    completeProgress();
+
+                    // Small delay to show 100%
+                    setTimeout(() => {
+                        outputText.value = data.humanized_text;
+
+                        // Show stats with Kurdish numbers
+                        document.getElementById('originalWords').textContent = toKurdishNumber(data.stats.original_words);
+                        document.getElementById('humanizedWords').textContent = toKurdishNumber(data.stats.humanized_words);
+                        document.getElementById('changesMade').textContent = toKurdishNumber(data.stats.changes_made || 0);
+                        document.getElementById('originalChars').textContent = toKurdishNumber(data.stats.original_length);
+                        stats.style.display = 'grid';
+
+                        // Display changes
+                        displayChanges(data.changes || []);
+
+                        // Hide loading after showing results
+                        setTimeout(() => {
+                            loading.classList.remove('active');
+                            resetProgress();
+                        }, 500);
+                    }, 300);
+                } else {
+                    completeProgress();
+                    showError(data.error || 'هەڵەیەک ڕوویدا');
+                    changesList.innerHTML = '<div class="empty-state"><div class="empty-state-icon">❌</div><p>هەڵەیەک ڕوویدا</p></div>';
+                    setTimeout(() => {
+                        loading.classList.remove('active');
+                        resetProgress();
+                    }, 1000);
+                }
+            } catch (err) {
+                resetProgress();
+                showError('نەتوانرا پەیوەندی بە سێرڤەرەوە بکرێت: ' + err.message);
+                changesList.innerHTML = '<div class="empty-state"><div class="empty-state-icon">❌</div><p>پەیوەندی پچڕا</p></div>';
+                loading.classList.remove('active');
+            } finally {
+                // Only disable button, loading will be hidden after animations
+                btn.disabled = false;
+            }
+        }
+
+        function displayChanges(changes) {
+            const changesList = document.getElementById('changesList');
+
+            if (!changes || changes.length === 0) {
+                changesList.innerHTML = '<div class="empty-state"><div class="empty-state-icon">✨</div><p>هیچ گۆڕانکارییەک نەکراوە</p></div>';
+                return;
+            }
+
+            let html = '';
+            changes.forEach((change, index) => {
+                const changeType = formatChangeType(change.type);
+
+                if (change.type === 'word_replacement') {
+                    html += `
+                        <div class="change-item" style="animation-delay: ${index * 0.05}s">
+                            <div class="change-type">${changeType}</div>
+                            <div class="change-detail">
+                                <span class="change-original">${escapeHtml(change.original)}</span>
+                                <span class="change-arrow">←</span>
+                                <span class="change-new">${escapeHtml(change.changed)}</span>
+                            </div>
+                        </div>
+                    `;
+                } else if (change.type === 'contraction') {
+                    html += `
+                        <div class="change-item" style="animation-delay: ${index * 0.05}s">
+                            <div class="change-type">${changeType}</div>
+                            <div class="change-detail">
+                                <span class="change-original">${escapeHtml(change.original)}</span>
+                                <span class="change-arrow">←</span>
+                                <span class="change-new">${escapeHtml(change.changed)}</span>
+                            </div>
+                        </div>
+                    `;
+                } else if (change.type === 'transition_added') {
+                    html += `
+                        <div class="change-item" style="animation-delay: ${index * 0.05}s">
+                            <div class="change-type">${changeType}</div>
+                            <div class="change-detail">
+                                زیادکرا: <span class="change-new">${escapeHtml(change.word)}</span>
+                            </div>
+                        </div>
+                    `;
+                } else if (change.type === 'paraphrased') {
+                    html += `
+                        <div class="change-item" style="animation-delay: ${index * 0.05}s">
+                            <div class="change-type">${changeType}</div>
+                            <div class="change-detail" style="font-size: 0.85em;">
+                                ڕستە نووسرایەوە
+                            </div>
+                        </div>
+                    `;
+                }
+            });
+
+            changesList.innerHTML = html;
+        }
+
+        function formatChangeType(type) {
+            const types = {
+                'word_replacement': '📝 وشە گۆڕدرا',
+                'contraction': '✂️ کورتکردنەوە',
+                'transition_added': '🔗 وشەی گواستنەوە زیادکرا',
+                'paraphrased': '🔄 نووسرایەوە'
+            };
+            return types[type] || type;
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function showError(message) {
+            const error = document.getElementById('error');
+            error.textContent = '❌ ' + message;
+            error.classList.add('active');
+            setTimeout(() => error.classList.remove('active'), 5000);
+        }
+
+        function clearAll() {
+            document.getElementById('inputText').value = '';
+            document.getElementById('outputText').value = '';
+            document.getElementById('stats').style.display = 'none';
+            document.getElementById('error').classList.remove('active');
+            document.getElementById('changesList').innerHTML = '<div class="empty-state"><div class="empty-state-icon">📝</div><p>گۆڕانکارییەکان لێرە دەردەکەون</p></div>';
+        }
+
+        // Allow Ctrl+Enter to trigger humanization
+        document.getElementById('inputText').addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
+                e.preventDefault();
+                humanizeText();
+            }
+        });
+    </script>
+</body>
+</html>
